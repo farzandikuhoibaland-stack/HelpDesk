@@ -1,3 +1,24 @@
 from django.db import models
+from django.contrib.auth. import settings 
 
-# Create your models here.
+
+
+class Category(models.Model):
+    name = models.CharField(max_length = 100, unique = True)
+    slug = models.SlugField(unique = True, editable = False)
+
+    def __str__(self) -> str:
+        return f'{self.name}'
+    
+
+
+class Ticket(models.Model):
+    number = models.CharField(max_length = 12, unique = True, editable = False)
+    subject = models.CharField(max_length = 200)
+    description = models.TextField()
+    screenshot = models.ImageField(upload_to='tickets/', blank = True)
+    category = models.ForeignKey(Category, on_delete = models.PROTECT(), related_name = 'tickets')
+    customer = models.ForeignKey(settings.AUTH_USER_MODEL, related_name = 'tickets')
+    assigned_to = models.ForeignKey(settings.AUTH_USER_MODEL, null = True, blank = True, on_delete = models.SET_NULL, related_name = 'assigned_tickets')
+    priority = models.CharField(default = normal)
+    status 
