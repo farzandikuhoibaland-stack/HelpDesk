@@ -1,0 +1,6 @@
+asgiref==3.14.0
+Django==6.1.4
+dotenv==0.9.9
+pillow==13.0.0
+python-dotenv==1.2.5
+sqlparse==0.6.1
