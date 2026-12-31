@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth. import settings 
+from django.conf import settings 
 
 
 
@@ -29,3 +29,25 @@ class Ticket(models.Model):
     deleted_at = models.DateTimeField(null = True, blank = True)
     created_at = models.DateTimeField(auto_now_add = True)
     updated_at = models.DateTimeField(auto_now = True)
+
+
+    class Reply(models.Model):
+        ticket = models.ForeignKey('Ticket', related_name = 'replies')
+        author = models.ForeignKey(settings.AUTH_USER_MODEL, related_name = 'replies')
+        text = models.TextField()
+        is_internal = models.BooleanField(default = False)
+        created_at = models.DateTimeField(auto_now_add = True)
+
+
+    
+    class CannedResponse(models.Model):
+        title = models.CharField(max_length = 100)
+        text = models.TextField()
+        category = models.ForeignKey('Category', null = True, blank = True, on_delete = models.SET_NULL, related_name = 'canned_response')
+        used_count = models.PositiveIntegerField(default = 0, editable = False)
+        is_deleted = models.BooleanField(default = False)
+        deleted_at = models.DateTimeField(null = True, blank = True)
+        created_at = models.DateTimeField(auto_now_add = True)
+        
+
+
